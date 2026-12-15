@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HittaButikRouteImport } from './routes/hitta-butik'
+import { Route as MocktailsRouteImport } from './routes/mocktails'
+import { Route as SmakerRouteImport } from './routes/smaker'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HittaButikRoute = HittaButikRouteImport.update({
+  id: '/hitta-butik',
+  path: '/hitta-butik',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MocktailsRoute = MocktailsRouteImport.update({
+  id: '/mocktails',
+  path: '/mocktails',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SmakerRoute = SmakerRouteImport.update({
+  id: '/smaker',
+  path: '/smaker',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/hitta-butik': typeof HittaButikRoute
+  '/mocktails': typeof MocktailsRoute
+  '/smaker': typeof SmakerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/hitta-butik': typeof HittaButikRoute
+  '/mocktails': typeof MocktailsRoute
+  '/smaker': typeof SmakerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/hitta-butik': typeof HittaButikRoute
+  '/mocktails': typeof MocktailsRoute
+  '/smaker': typeof SmakerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/hitta-butik' | '/mocktails' | '/smaker'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/hitta-butik' | '/mocktails' | '/smaker'
+  id: '__root__' | '/' | '/hitta-butik' | '/mocktails' | '/smaker'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HittaButikRoute: typeof HittaButikRoute
+  MocktailsRoute: typeof MocktailsRoute
+  SmakerRoute: typeof SmakerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hitta-butik': {
+      id: '/hitta-butik'
+      path: '/hitta-butik'
+      fullPath: '/hitta-butik'
+      preLoaderRoute: typeof HittaButikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mocktails': {
+      id: '/mocktails'
+      path: '/mocktails'
+      fullPath: '/mocktails'
+      preLoaderRoute: typeof MocktailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/smaker': {
+      id: '/smaker'
+      path: '/smaker'
+      fullPath: '/smaker'
+      preLoaderRoute: typeof SmakerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HittaButikRoute: HittaButikRoute,
+  MocktailsRoute: MocktailsRoute,
+  SmakerRoute: SmakerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
